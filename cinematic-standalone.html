@@ -1,4 +1,5 @@
-<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ASM Cinematic Preview</title><style>
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b1017"><meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="/studio/studio.webmanifest"><link rel="apple-touch-icon" href="/studio/asm-192.png"><title>ASM Cinematic Preview</title><style>
 *{box-sizing:border-box}
 body{margin:auto;max-width:1120px;background:#090c12;color:#fff8ee;font:16px/1.6 system-ui;padding:0 4vw 48px}
 header,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
@@ -29,8 +30,22 @@ output{display:block;font-size:28px;font-weight:bold;margin-bottom:12px}
 #orders div{padding:10px 0;border-top:1px solid #404651}
 summary{padding:8px}
 @media(max-width:760px){main{display:block}header{font-size:14px}.stage{max-width:390px;margin:auto}details{padding:10px}}
+
+body{background:radial-gradient(ellipse at top right,#23232c 0,transparent 40%),#090c12}
+.stage{border-radius:26px;overflow:hidden;border:1px solid #ffffff1a;margin:16px auto;background:#090c12;box-shadow:0 16px 50px #0005}
+.stage:after{content:"360°";position:absolute;top:12px;left:14px;font:12px monospace;color:#ffdbbd;pointer-events:none}
+.hero>strong{letter-spacing:4px;font:600 13px monospace;color:#fac695}
+.hero button{margin:3px;padding:10px 12px;font-size:14px}
+header a{font-size:13px;text-decoration:none}
+#install{background:transparent;color:#ffd3aa;border-radius:50px}
+#animated{display:block}#animated[hidden]{display:none}
+#real{border-color:#46766e}
+#real summary{color:#9fe1cf}
+#found{white-space:pre-line;overflow-wrap:anywhere}
+#offer{margin-top:10px}
 </style>
-<header><b>ASM</b><span>أحمد صلاح • جملة</span><a href="./index.html">النظام التجاري ↗</a></header>
+<header><b>ASM</b><span>أحمد صلاح • جملة</span><a href="/index.html">النظام التجاري ↗</a><button id="install">تثبيت</button></header>
+<p hidden id="help">افتح الرابط في Chrome على Android واختر تثبيت التطبيق من القائمة. على iPhone افتحه في Safari واختر مشاركة ثم إضافة إلى الشاشة الرئيسية.</p>
 <main><div class="hero">
 <strong dir="ltr">STUDIO / 01</strong>
 <h1 id="name">هودي رجالي</h1>
@@ -46,10 +61,16 @@ summary{padding:8px}
 <div class="row"><button id="reserve">حجز تجريبي</button><button id="preview">معاينة الطلب</button></div>
 <p id="status" role="status"></p>
 <div id="orders"></div></section>
+<details id="real"><summary>فحص مخزون النظام التجاري</summary>
+<p>يتطلب فتح النظام بنفس المتصفح والعنوان. الحجز هنا محلي فقط، ولا يمنع البيع في النظام التجاري.</p>
+<form id="lookup"><label>كود المادة أو الباركود<input id="code" required maxlength="120"></label><button>فحص الرصيد</button></form>
+<p id="found" role="status"></p>
+<div hidden id="holdPanel"><label>الكمية بوحدة النظام<input id="units" type="number" min="1" step="1" value="1"></label>
+<button id="hold">حجز محلي</button> <button id="release">تحرير الكمية</button></div></details>
 <section><h2>رائد ✦</h2><p>مساعد محلي لحساب الأسعار والتوفر</p>
 <form id="chat"><input aria-label="سؤالك لرائد" required id="query" placeholder="شكد سعر ٣ درازن هودي؟">
 <button class="cta">اسأل رائد</button> <button type="button" id="ask">قائمة الأسعار</button></form>
-<p id="answer" role="status"></p></section></div></main>
+<p id="answer" role="status"></p><button hidden id="offer">تطبيق الكمية على نموذج الحجز</button></section></div></main>
 <script>const $=id=>document.getElementById(id);function calc(){const q=Number($('qty').value),p=Number($('product').value);return [60000,75000].includes(p)&&Number.isSafeInteger(q)&&q>=1&&q<=10000?q*p:null}function render(){const t=calc();$('total').textContent=t===null?'أدخل عدداً صحيحاً من 1 إلى 10000':t.toLocaleString('en-US')+' د.ع';$('preview').disabled=t===null;$('status').textContent='لا يُرسل الطلب للمتجر.'}['qty','product'].forEach(id=>$(id).addEventListener('input',render));$('preview').onclick=()=>{$('status').textContent=calc()===null?'كمية غير صالحة':'معاينة فقط: '+$('total').textContent};$('ask').onclick=()=>{$('answer').textContent='الهودي المحدد: 60,000 د.ع للدرزن. الهاينك المحدد: 75,000 د.ع للدرزن. الأسعار تحتاج تأكيد المخزون.'};render();</script><script>(()=>{'use strict';const root=document.querySelector('.hero');if(!root)return;const reduced=matchMedia('(prefers-reduced-motion: reduce)');const controls=document.createElement('div');controls.style.cssText='position:relative;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:18px';const motion=document.createElement('button');motion.type='button';motion.textContent='إيقاف الحركة';let paused=reduced.matches;function apply(){root.querySelectorAll('.orbit,.garment').forEach(e=>e.style.animationPlayState=paused?'paused':'running');motion.textContent=paused?'تشغيل الحركة':'إيقاف الحركة';motion.setAttribute('aria-pressed',String(paused));}motion.onclick=()=>{paused=!paused;apply()};reduced.addEventListener?.('change',e=>{paused=e.matches;apply()});const pick=document.createElement('input');pick.type='file';pick.accept='video/mp4,video/webm,image/jpeg,image/png,image/webp,image/gif';pick.hidden=true;const button=document.createElement('button');button.type='button';button.textContent='معاينة وسائط المنتج';button.onclick=()=>pick.click();const area=document.createElement('div');area.style.cssText='position:relative;margin-top:16px';const status=document.createElement('p');status.setAttribute('role','status');let url=null;function clear(){area.replaceChildren();if(url)URL.revokeObjectURL(url);url=null;}pick.onchange=()=>{const f=pick.files[0];if(!f)return;if(!/^(video\/(mp4|webm)|image\/(jpeg|png|webp|gif))$/.test(f.type)||f.size>100*1024*1024){status.textContent='اختر صورة أو فيديو مدعوماً بحجم أقل من 100 ميغابايت';return;}clear();url=URL.createObjectURL(f);const el=document.createElement(f.type.startsWith('video/')?'video':'img');el.style.cssText='width:100%;max-height:420px;object-fit:contain;border-radius:18px';if(el.tagName==='VIDEO'){el.controls=true;el.playsInline=true;el.preload='metadata';}else el.alt='معاينة صورة المنتج';el.onerror=()=>{status.textContent='تعذر تشغيل الوسائط';clear()};el.src=url;area.append(el);status.textContent='معاينة محلية فقط — لا يتم رفع الملف أو نشره.';};const remove=document.createElement('button');remove.type='button';remove.textContent='إزالة الوسائط';remove.onclick=()=>{clear();pick.value='';status.textContent='تمت إزالة المعاينة.'};controls.append(motion,button,remove,pick);document.getElementById('media').append(controls,area,status);apply();})();
 ;(()=>{
  const film=$('film')
@@ -83,15 +104,46 @@ summary{padding:8px}
  $('gif').onclick=animation
  $('film').onerror=()=>{if(!$('film').hidden)animation()}
 })()
+;(()=>{
+ let promptEvent
+ if(location.pathname==='/studio/'&&'serviceWorker' in navigator){
+  navigator.serviceWorker.register('./studio-sw.js').catch(()=>{
+   $('help').textContent+=' تعذّر تفعيل وضع عدم الاتصال.'
+  })
+ }
+ window.addEventListener('beforeinstallprompt',event=>{
+  event.preventDefault()
+  promptEvent=event
+ })
+ $('install').onclick=async()=>{
+  if(location.pathname!=='/studio/'&&location.protocol!=='file:'){
+   location.href='/studio/'
+   return
+  }
+  if(promptEvent){
+   await promptEvent.prompt()
+   promptEvent=null
+  }else $('help').hidden=!$('help').hidden
+ }
+ if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)$('install').hidden=true
+})()
 </script><script>(()=>{
 const canvas=$('look'), ctx=canvas.getContext('2d')
-let angle=-.35
+let angle=-.24
+const grain=document.createElement('canvas')
+grain.width=grain.height=96
+const fabric=grain.getContext('2d')
+for(let y=0;y<96;y+=3)for(let x=0;x<96;x+=3){
+ fabric.fillStyle=(x+y)%6?'#ffffff12':'#00000022'
+ fabric.fillRect(x,y,1,2)
+}
+const weave=ctx.createPattern(grain,'repeat')
 function draw(a,green){
  angle=a
  const c=ctx
  c.setTransform(3,0,0,3,540,540)
  const bg=c.createRadialGradient(0,-25,5,0,0,229)
- bg.addColorStop(0,green?'#519584':'#915337')
+ bg.addColorStop(0,green?'#519584':'#754931')
  bg.addColorStop(1,'#090c12')
  c.fillStyle=bg;c.fillRect(-180,-180,360,360)
  c.strokeStyle='#ffffff33';c.lineWidth=.6
@@ -102,45 +154,55 @@ function draw(a,green){
  const faces=[]
  function tube(rows,side=1,shade=1){
  let last
- for(const [y,x,w,d,z=0] of rows){
+ const sections=[rows[0]]
+ for(let j=1;j<rows.length;j++){
+  const count=Math.ceil(Math.abs(rows[j][0]-rows[j-1][0])/18)
+  for(let k=1;k<=count;k++)sections.push(Array.from({length:5},(_,i)=>
+   ((rows[j-1][i]||0)*(count-k)+(rows[j][i]||0)*k)/count))
+ }
+ for(const [y,x,w,d,z=0] of sections){
  const ring=[]
  for(let i=0;i<=64;i++){
- const t=i*Math.PI/32, u=x*side+w*Math.sin(t),v=z+d*Math.cos(t)
+ const t=i*Math.PI/32, fold=w>15?Math.sin(t*9+y*.028)*1.3+Math.cos(t*5-y*.12)*1.1:0
+ const u=x*side+(w+fold)*Math.sin(t),v=z+(d+fold)*Math.cos(t)
  const depth=v*Math.cos(a)-u*Math.sin(a)
  ring.push([u*Math.cos(a)+v*Math.sin(a),y+depth*.09,depth])
  if(last&&i){
  const ps=[last[i-1],last[i],ring[i],ring[i-1]]
- const light=(32+14*Math.cos(t+a+.85)+3*Math.sin(t*12)+10*Math.pow(Math.abs(Math.sin(t+a)),12))*shade
- faces.push([ps.reduce((s,p)=>s+p[2],0),ps,'hsl('+(green?'163,46%,':'19,78%,')+light+'%)'])
+ const light=(30+13*Math.cos(t+a+.85)+fold*1.6+2*Math.cos(y*.18+t*4)+10*Math.pow(Math.abs(Math.sin(t+a)),12))*shade
+ faces.push([ps.reduce((s,p)=>s+p[2],0),ps,'hsl('+(green?'163,46%,':'18,60%,')+light+'%)'])
  }
  }
  last=ring
  }
  }
- tube([[-74,0,25,20],[-63,0,65,28],[-25,0,62,35],[73,0,66,35],[89,0,58,31]])
+ tube([[-74,0,25,20],[-68,0,47,24],[-56,0,65,28],[-25,0,62,35],[42,0,61,35],[67,0,67,36],[76,0,64,34],[80,0,66,35],[89,0,58,31]])
  tube([[88,0,59,32],[103,0,58,31]],1,.72)
  for(const s of [-1,1]){
- tube([[-63,54,10,12],[-51,64,22,27],[15,83,20,21],[83,100,16,16]],s,.92)
+ tube([[-63,54,10,12],[-56,61,18,20],[-44,65,23,25],[15,83,20,21],[55,94,21,21],[62,96,18,18],[71,98,21,21],[83,100,16,16]],s,.92)
  tube([[82,100,16,16],[99,104,13,14]],s,.62)
  }
  if(green)tube([[-111,0,28,23],[-76,0,27,22],[-69,0,34,24]])
  else{
- tube([[-126,0,9,9,-16],[-114,0,37,28,-16],[-81,0,43,36,-17],[-61,0,34,28,-12]])
+ tube([[-126,0,1,1,-16],[-123,0,22,17,-16],[-114,0,37,28,-16],[-81,0,43,36,-17],[-61,0,34,28,-12]])
+ tube([[-116,0,3,3,11],[-110,0,19,6,14],[-97,0,28,8,16],[-83,0,26,9,18],[-67,0,9,5,23]],1,.23)
  tube([[28,0,29,8,32],[62,0,47,10,32],[79,0,46,9,32]],1,.86)
- for(const s of [-1,1])tube([[-66,14,2,2,30],[-6,17,1.6,2,40]],s,2)
+ for(const s of [-1,1])tube([[-66,14,2,2,30],[-34,16,1.3,2,39],[-9+s*5,19,1.3,2,41]],s,2)
  }
  faces.sort((x,y)=>x[0]-y[0])
  for(const [,points,color] of faces){
  c.beginPath();for(const [x,y] of points)c.lineTo(x,y)
  c.closePath();c.fillStyle=c.strokeStyle=color;c.fill();c.stroke()
  }
+ c.fillStyle=weave;c.fillRect(-180,-180,360,360)
 }
 window.frame=draw
 const refresh=()=>draw(angle,$('product').selectedIndex===1)
 let start
 canvas.onpointerdown=e=>{start=e.clientX;canvas.setPointerCapture(e.pointerId)}
+let pending=false
 canvas.onpointermove=e=>{
- if(canvas.hasPointerCapture(e.pointerId)){angle+=(e.clientX-start)*.02;start=e.clientX;refresh()}
+ if(canvas.hasPointerCapture(e.pointerId)){angle+=(e.clientX-start)*.02;start=e.clientX;if(!pending){pending=true;requestAnimationFrame(()=>{pending=false;refresh()})}}
 }
 $('rotate').onclick=()=>{angle+=Math.PI/4;refresh()}
 $('product').addEventListener('change',refresh)
@@ -205,16 +267,83 @@ refresh()
  $('reserve').onclick=()=>commit()
  sync()
 })()
+
+;(()=>{
+ const dbKey='ahmed_salah_sales_v3_db'
+ let selection=null
+ function inspect(action){
+  $('holdPanel').hidden=true
+  const code=$('code').value.trim()
+  if(!code)return
+  try{
+   const db=JSON.parse(localStorage.getItem(dbKey)||'{}')
+   const user=db.users?.find(u=>u.id===sessionStorage.getItem('as_v70_user'))
+   if(sessionStorage.getItem('as_sales_logged_in')!=='1'||!user||user.active===false||!['owner','store'].includes(user.role)){
+    selection=null
+    $('found').textContent='سجّل دخول المالك أو مسؤول المخزن في النظام التجاري بنفس التبويب ثم ارجع هنا.'
+    return
+   }
+   const products=db.products||[]
+   const matches=products.filter(p=>p.code===code||p.barcode===code)
+   if(matches.length!==1){
+    $('found').textContent=matches.length?'أكثر من تطابق. جرّب معرفاً آخر.':'لا توجد مادة بهذا الكود على هذا الجهاز والعنوان.'
+    selection=null
+    return
+   }
+   const {id,name,qty}=matches[0]
+   if(!id||!Number.isFinite(qty)||qty<0)throw Error()
+   const key='asm.studio.hold.'+id
+   let held=Number(localStorage.getItem(key))
+   if(!Number.isSafeInteger(held)||held<0)throw Error()
+   const amount=Number($('units').value)
+   let note=''
+   if(action&&id===selection){
+    if(action==='release'){
+     localStorage.removeItem(key)
+     held=0
+    }else if(Number.isSafeInteger(amount)&&amount>0&&amount<=qty-held){
+     localStorage.setItem(key,String(held+=amount))
+    }else note='الكمية غير صالحة أو تتجاوز المتاح.'
+   }
+   selection=id
+   $('found').textContent=[name,'رصيد النظام '+qty+' • محجوز محلياً '+held,
+    held>qty?'تنبيه، الرصيد أصبح أقل من المحجوز':'المتاح محلياً '+(qty-held),note].join('\n')
+   $('holdPanel').hidden=false
+   $('release').disabled=!held
+   $('hold').disabled=held>=qty
+  }catch{
+   $('found').textContent='تعذّر قراءة المخزون أو حفظ الحجز المحلي.'
+  }
+ }
+ $('lookup').onsubmit=e=>{e.preventDefault();inspect()}
+ $('code').oninput=()=>{selection=null;$('holdPanel').hidden=true;$('found').textContent=''}
+ for(const action of ['hold','release'])$(action).onclick=()=>{
+  const id=selection
+  const save=()=>{if(id&&id===selection)inspect(action)}
+  if(navigator.locks)navigator.locks.request('asm.studio.inventory',save)
+  else save()
+ }
+ for(const event of ['storage','pageshow','focus'])window.addEventListener(event,()=>{if(selection)inspect()})
+})()
 </script><script>(()=>{
  $('chat').onsubmit=e=>{
   e.preventDefault()
   const q=$('query').value.replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632)
   const price=/هاينك|اخضر|أخضر/.test(q)?75000:/هود/.test(q)?60000:Number($('product').value)
   const name=price===60000?'الهودي':'الهاينك'
-  const n=Number(q.match(/[0-9]+(?:[.,٫][0-9]+)?/)?.[0]??1)
+  const budget=/ميزاني|عندي|معي/.test(q)
+  const value=Number(q.replace(/(\d),(?=\d{3}\b)/g,"$1").match(/[0-9]+(?:[.,٫][0-9]+)?/)?.[0]??1)
+  const funds=value*(/ألف|الف/.test(q)?1000:1)
   const stock=available(price)
+  const n=budget?Math.min(stock,Math.floor(funds/price)):value
+  $('offer').hidden=true
   let reply='جرّب سؤالًا عن السعر أو المخزون أو الحجز.'
-  if(/حجز|احجز|طلب/.test(q))reply='اختر الموديل والكمية واضغط حجز تجريبي. يمكنك إلغاؤه من السجل المحلي.'
+  if(budget){
+   reply=Number.isSafeInteger(funds)&&n>0?
+    'ضمن ميزانيتك والمتاح تجريبياً، يمكنك حجز '+n+' درزن من '+name+' ويتبقى '+(funds-n*price).toLocaleString('en-US')+' د.ع.':
+    'تحقق من المبلغ وتوفر درزن واحد على الأقل.'
+  }else if(/قارن|الفرق/.test(q))reply='الهودي أوفر بـ 15,000 د.ع للدرزن. المتاح التجريبي '+available(60000)+' هودي و'+available(75000)+' هاينك.'
+  else if(/حجز|احجز|طلب/.test(q))reply='اختر الموديل والكمية واضغط حجز تجريبي. يمكنك إلغاؤه من السجل المحلي.'
   else if(/مفرد|جملة/.test(q))reply='البيع بالجملة فقط بالدرزن.'
   else if(/لون|ألوان|صور/.test(q))reply='الألوان والصور الفعلية تحتاج تأكيد المتجر.'
   else if(/سعر|بكم|شكد|كم|هود|هاينك|مخزون|متوفر|موجود|درزن|درازن/.test(q))
@@ -222,6 +351,17 @@ refresh()
     name+' × '+n+' = '+(price*n).toLocaleString('en-US')+' د.ع. المتاح تجريبياً '+stock+' درزن.'+(n>stock?' الكمية المطلوبة تتجاوز الرصيد.':''):
     'أدخل عدد درازن صحيحاً من 1 إلى 10000.'
   else if(/سلام/.test(q))reply='وعليكم السلام، نورتنا!'
+  if((budget||/درزن|درازن|سعر|شكد|بكم/.test(q))&&Number.isSafeInteger(n)&&n>0&&n<=stock){
+   $('offer').hidden=false
+   $('offer').onclick=()=>{
+    $('product').value=String(price)
+    $('qty').value=String(n)
+    $('product').dispatchEvent(new Event('input'))
+    $('product').dispatchEvent(new Event('change'))
+    $('reserve').scrollIntoView({block:'center'})
+    $('offer').hidden=true
+   }
+  }
   $('answer').textContent=reply
  }
 })()

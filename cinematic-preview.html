@@ -1,4 +1,5 @@
-<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ASM Cinematic Preview</title><style>
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b1017"><meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="/studio/studio.webmanifest"><link rel="apple-touch-icon" href="/studio/asm-192.png"><title>ASM Cinematic Preview</title><style>
 *{box-sizing:border-box}
 body{margin:auto;max-width:1120px;background:#090c12;color:#fff8ee;font:16px/1.6 system-ui;padding:0 4vw 48px}
 header,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
@@ -29,8 +30,22 @@ output{display:block;font-size:28px;font-weight:bold;margin-bottom:12px}
 #orders div{padding:10px 0;border-top:1px solid #404651}
 summary{padding:8px}
 @media(max-width:760px){main{display:block}header{font-size:14px}.stage{max-width:390px;margin:auto}details{padding:10px}}
+
+body{background:radial-gradient(ellipse at top right,#23232c 0,transparent 40%),#090c12}
+.stage{border-radius:26px;overflow:hidden;border:1px solid #ffffff1a;margin:16px auto;background:#090c12;box-shadow:0 16px 50px #0005}
+.stage:after{content:"360°";position:absolute;top:12px;left:14px;font:12px monospace;color:#ffdbbd;pointer-events:none}
+.hero>strong{letter-spacing:4px;font:600 13px monospace;color:#fac695}
+.hero button{margin:3px;padding:10px 12px;font-size:14px}
+header a{font-size:13px;text-decoration:none}
+#install{background:transparent;color:#ffd3aa;border-radius:50px}
+#animated{display:block}#animated[hidden]{display:none}
+#real{border-color:#46766e}
+#real summary{color:#9fe1cf}
+#found{white-space:pre-line;overflow-wrap:anywhere}
+#offer{margin-top:10px}
 </style>
-<header><b>ASM</b><span>أحمد صلاح • جملة</span><a href="./index.html">النظام التجاري ↗</a></header>
+<header><b>ASM</b><span>أحمد صلاح • جملة</span><a href="/index.html">النظام التجاري ↗</a><button id="install">تثبيت</button></header>
+<p hidden id="help">افتح الرابط في Chrome على Android واختر تثبيت التطبيق من القائمة. على iPhone افتحه في Safari واختر مشاركة ثم إضافة إلى الشاشة الرئيسية.</p>
 <main><div class="hero">
 <strong dir="ltr">STUDIO / 01</strong>
 <h1 id="name">هودي رجالي</h1>
@@ -46,8 +61,14 @@ summary{padding:8px}
 <div class="row"><button id="reserve">حجز تجريبي</button><button id="preview">معاينة الطلب</button></div>
 <p id="status" role="status"></p>
 <div id="orders"></div></section>
+<details id="real"><summary>فحص مخزون النظام التجاري</summary>
+<p>يتطلب فتح النظام بنفس المتصفح والعنوان. الحجز هنا محلي فقط، ولا يمنع البيع في النظام التجاري.</p>
+<form id="lookup"><label>كود المادة أو الباركود<input id="code" required maxlength="120"></label><button>فحص الرصيد</button></form>
+<p id="found" role="status"></p>
+<div hidden id="holdPanel"><label>الكمية بوحدة النظام<input id="units" type="number" min="1" step="1" value="1"></label>
+<button id="hold">حجز محلي</button> <button id="release">تحرير الكمية</button></div></details>
 <section><h2>رائد ✦</h2><p>مساعد محلي لحساب الأسعار والتوفر</p>
 <form id="chat"><input aria-label="سؤالك لرائد" required id="query" placeholder="شكد سعر ٣ درازن هودي؟">
 <button class="cta">اسأل رائد</button> <button type="button" id="ask">قائمة الأسعار</button></form>
-<p id="answer" role="status"></p></section></div></main>
+<p id="answer" role="status"></p><button hidden id="offer">تطبيق الكمية على نموذج الحجز</button></section></div></main>
 <script>const $=id=>document.getElementById(id);function calc(){const q=Number($('qty').value),p=Number($('product').value);return [60000,75000].includes(p)&&Number.isSafeInteger(q)&&q>=1&&q<=10000?q*p:null}function render(){const t=calc();$('total').textContent=t===null?'أدخل عدداً صحيحاً من 1 إلى 10000':t.toLocaleString('en-US')+' د.ع';$('preview').disabled=t===null;$('status').textContent='لا يُرسل الطلب للمتجر.'}['qty','product'].forEach(id=>$(id).addEventListener('input',render));$('preview').onclick=()=>{$('status').textContent=calc()===null?'كمية غير صالحة':'معاينة فقط: '+$('total').textContent};$('ask').onclick=()=>{$('answer').textContent='الهودي المحدد: 60,000 د.ع للدرزن. الهاينك المحدد: 75,000 د.ع للدرزن. الأسعار تحتاج تأكيد المخزون.'};render();</script><script src="./cinematic-media.js"></script><script src="./cinematic-3d.js"></script><script src="./cinematic-booking.js"></script><script src="./cinematic-raed.js"></script></html>

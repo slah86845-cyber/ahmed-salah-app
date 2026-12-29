@@ -31,3 +31,26 @@
  $('gif').onclick=animation
  $('film').onerror=()=>{if(!$('film').hidden)animation()}
 })()
+;(()=>{
+ let promptEvent
+ if(location.pathname==='/studio/'&&'serviceWorker' in navigator){
+  navigator.serviceWorker.register('./studio-sw.js').catch(()=>{
+   $('help').textContent+=' تعذّر تفعيل وضع عدم الاتصال.'
+  })
+ }
+ window.addEventListener('beforeinstallprompt',event=>{
+  event.preventDefault()
+  promptEvent=event
+ })
+ $('install').onclick=async()=>{
+  if(location.pathname!=='/studio/'&&location.protocol!=='file:'){
+   location.href='/studio/'
+   return
+  }
+  if(promptEvent){
+   await promptEvent.prompt()
+   promptEvent=null
+  }else $('help').hidden=!$('help').hidden
+ }
+ if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)$('install').hidden=true
+})()

@@ -57,3 +57,61 @@
  $('reserve').onclick=()=>commit()
  sync()
 })()
+
+;(()=>{
+ const dbKey='ahmed_salah_sales_v3_db'
+ let selection=null
+ function inspect(action){
+  $('holdPanel').hidden=true
+  const code=$('code').value.trim()
+  if(!code)return
+  try{
+   const db=JSON.parse(localStorage.getItem(dbKey)||'{}')
+   const user=db.users?.find(u=>u.id===sessionStorage.getItem('as_v70_user'))
+   if(sessionStorage.getItem('as_sales_logged_in')!=='1'||!user||user.active===false||!['owner','store'].includes(user.role)){
+    selection=null
+    $('found').textContent='سجّل دخول المالك أو مسؤول المخزن في النظام التجاري بنفس التبويب ثم ارجع هنا.'
+    return
+   }
+   const products=db.products||[]
+   const matches=products.filter(p=>p.code===code||p.barcode===code)
+   if(matches.length!==1){
+    $('found').textContent=matches.length?'أكثر من تطابق. جرّب معرفاً آخر.':'لا توجد مادة بهذا الكود على هذا الجهاز والعنوان.'
+    selection=null
+    return
+   }
+   const {id,name,qty}=matches[0]
+   if(!id||!Number.isFinite(qty)||qty<0)throw Error()
+   const key='asm.studio.hold.'+id
+   let held=Number(localStorage.getItem(key))
+   if(!Number.isSafeInteger(held)||held<0)throw Error()
+   const amount=Number($('units').value)
+   let note=''
+   if(action&&id===selection){
+    if(action==='release'){
+     localStorage.removeItem(key)
+     held=0
+    }else if(Number.isSafeInteger(amount)&&amount>0&&amount<=qty-held){
+     localStorage.setItem(key,String(held+=amount))
+    }else note='الكمية غير صالحة أو تتجاوز المتاح.'
+   }
+   selection=id
+   $('found').textContent=[name,'رصيد النظام '+qty+' • محجوز محلياً '+held,
+    held>qty?'تنبيه، الرصيد أصبح أقل من المحجوز':'المتاح محلياً '+(qty-held),note].join('\n')
+   $('holdPanel').hidden=false
+   $('release').disabled=!held
+   $('hold').disabled=held>=qty
+  }catch{
+   $('found').textContent='تعذّر قراءة المخزون أو حفظ الحجز المحلي.'
+  }
+ }
+ $('lookup').onsubmit=e=>{e.preventDefault();inspect()}
+ $('code').oninput=()=>{selection=null;$('holdPanel').hidden=true;$('found').textContent=''}
+ for(const action of ['hold','release'])$(action).onclick=()=>{
+  const id=selection
+  const save=()=>{if(id&&id===selection)inspect(action)}
+  if(navigator.locks)navigator.locks.request('asm.studio.inventory',save)
+  else save()
+ }
+ for(const event of ['storage','pageshow','focus'])window.addEventListener(event,()=>{if(selection)inspect()})
+})()

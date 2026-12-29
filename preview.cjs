@@ -1,9 +1,10 @@
 const http=require('node:http')
 const fs=require('node:fs')
-const types={html:'text/html; charset=utf-8',js:'text/javascript',webp:'image/webp',mp4:'video/mp4',svg:'image/svg+xml',webmanifest:'application/manifest+json'}
+const types={png:'image/png',html:'text/html; charset=utf-8',js:'text/javascript',webp:'image/webp',mp4:'video/mp4',svg:'image/svg+xml',webmanifest:'application/manifest+json'}
 http.createServer((req,res)=>{
- const name=req.url.split('?')[0].slice(1)||'cinematic-preview.html'
- if(!/^(cinematic-(preview|standalone)\.html|cinematic-(booking|3d|media|raed)\.js|(green|hoodie)\.(mp4|webp)|index\.html|icon\.svg|manifest\.webmanifest)$/.test(name)){
+ const name=req.url.split('?')[0].slice(1).replace(/^studio\//,'')||'cinematic-preview.html'
+ if(name==="studio-sw.js"&&!req.url.startsWith("/studio/")){res.writeHead(404).end();return}
+ if(!/^(studio-sw\.js|studio\.webmanifest|asm-(192|512)\.png|cinematic-(preview|standalone)\.html|cinematic-(booking|3d|media|raed)\.js|(green|hoodie)\.(mp4|webp)|index\.html|icon\.svg|manifest\.webmanifest)$/.test(name)){
   res.writeHead(404).end();return
  }
  const size=fs.statSync(name).size

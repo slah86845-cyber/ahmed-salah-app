@@ -1,0 +1,9 @@
+{
+ "id":"/studio/","name":"أحمد صلاح | معرض الجملة","short_name":"ASM",
+ "start_url":"/studio/","scope":"/studio/","display":"standalone",
+ "background_color":"#090c12","theme_color":"#0b1017","dir":"rtl","lang":"ar",
+ "icons":[
+  {"src":"asm-192.png","type":"image/png","sizes":"192x192"},
+  {"src":"asm-512.png","type":"image/png","sizes":"512x512"}
+ ]
+}
