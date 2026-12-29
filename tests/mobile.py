@@ -1,0 +1,43 @@
+from playwright.sync_api import sync_playwright
+
+with sync_playwright() as p:
+    for engine, device in [(p.chromium, 'Pixel 5'), (p.webkit, 'iPhone 13')]:
+        opts = dict(executable_path='/usr/bin/chromium') if engine == p.chromium else {}
+        browser = engine.launch(**opts)
+        page = browser.new_page(**p.devices[device])
+        page.set_default_timeout(4500)
+        errors = []
+        page.on('pageerror', lambda e: errors.append(str(e)))
+        page.goto('http://127.0.0.1:3000/')
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+        page.tap('#rotate')
+        before = page.evaluate('look.toDataURL()')
+        box = page.locator('#look').bounding_box()
+        page.mouse.move(box['x']+80,box['y']+80)
+        page.mouse.down()
+        page.mouse.move(box['x']+140,box['y']+80)
+        page.mouse.up()
+        assert before != page.evaluate('look.toDataURL()')
+        page.tap('#gif')
+        page.wait_for_function('animated.naturalWidth===480')
+        page.tap('#gif')
+        page.select_option('#product', '75000')
+        page.fill('#qty', '13')
+        assert page.is_disabled('#reserve')
+        page.fill('#qty', '3')
+        page.tap('#reserve')
+        page.wait_for_selector('#orders button')
+        page.reload()
+        page.select_option('#product', '75000')
+        assert page.inner_text('#stock').startswith('9 ')
+        page.fill('#query', 'شكد سعر ٣ درازن هاينك')
+        page.tap('#chat .cta')
+        assert '225,000' in page.inner_text('#answer')
+        page.tap('#orders button')
+        page.wait_for_selector('#orders button', state='detached')
+        assert page.inner_text('#stock').startswith('12 ')
+        page.tap('#play')
+        page.wait_for_function('film.currentTime>0.2')
+        print(device, errors, page.evaluate('[film.currentTime,film.error?.message]'),flush=True)
+        assert not errors
+        browser.close()

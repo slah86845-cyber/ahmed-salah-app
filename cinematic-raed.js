@@ -1,1 +1,20 @@
-(()=>{'use strict';const anchor=document.getElementById('ask');if(!anchor)return;const card=anchor.closest('section');const form=document.createElement('form');const label=document.createElement('label');label.textContent='اسأل رائد — مساعد محلي تجريبي';const input=document.createElement('input');input.placeholder='مثلاً: شكد سعر الهاينك؟';input.maxLength=300;input.required=true;label.append(input);const send=document.createElement('button');send.type='submit';send.textContent='اسأل';const answer=document.createElement('p');answer.setAttribute('role','status');form.append(label,send,answer);card.append(form);form.onsubmit=e=>{e.preventDefault();const q=input.value.trim();let a='أستطيع توضيح أسعار الموديلات التجريبية وطريقة البيع والحجز. المعلومات الأخرى تحتاج تأكيد المتجر.';if(/مخزون|متوفر|موجود|الوان|ألوان|صور/.test(q))a='التوفر والألوان والصور الفعلية تحتاج تأكيد المتجر.';else if(/هاينك/.test(q)&&/سعر|شكد|بكم|كم/.test(q))a='هاينك الكارت الأخضر: 75,000 دينار للدرزن.';else if(/هودي/.test(q)&&/سعر|شكد|بكم|كم/.test(q))a='الهودي المحدد في المعاينة: 60,000 دينار للدرزن.';else if(/مفرد|جملة/.test(q))a='البيع جملة فقط.';else if(/حجز|طلب/.test(q))a='يمكنك تجهيز مسودة حجز في النموذج. لا يتم إرسالها فعلياً.';else if(/سلام/.test(q))a='وعليكم السلام حبيبي نورتنا وأمرني';answer.textContent=a;};})();
+(()=>{
+ $('chat').onsubmit=e=>{
+  e.preventDefault()
+  const q=$('query').value.replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632)
+  const price=/هاينك|اخضر|أخضر/.test(q)?75000:/هود/.test(q)?60000:Number($('product').value)
+  const name=price===60000?'الهودي':'الهاينك'
+  const n=Number(q.match(/[0-9]+(?:[.,٫][0-9]+)?/)?.[0]??1)
+  const stock=available(price)
+  let reply='جرّب سؤالًا عن السعر أو المخزون أو الحجز.'
+  if(/حجز|احجز|طلب/.test(q))reply='اختر الموديل والكمية واضغط حجز تجريبي. يمكنك إلغاؤه من السجل المحلي.'
+  else if(/مفرد|جملة/.test(q))reply='البيع بالجملة فقط بالدرزن.'
+  else if(/لون|ألوان|صور/.test(q))reply='الألوان والصور الفعلية تحتاج تأكيد المتجر.'
+  else if(/سعر|بكم|شكد|كم|هود|هاينك|مخزون|متوفر|موجود|درزن|درازن/.test(q))
+   reply=Number.isInteger(n)&&n>0&&n<=10000?
+    name+' × '+n+' = '+(price*n).toLocaleString('en-US')+' د.ع. المتاح تجريبياً '+stock+' درزن.'+(n>stock?' الكمية المطلوبة تتجاوز الرصيد.':''):
+    'أدخل عدد درازن صحيحاً من 1 إلى 10000.'
+  else if(/سلام/.test(q))reply='وعليكم السلام، نورتنا!'
+  $('answer').textContent=reply
+ }
+})()

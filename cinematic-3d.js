@@ -1,1 +1,63 @@
-(()=>{'use strict';const hero=document.querySelector('.hero');if(!hero)return;const canvas=document.createElement('canvas');canvas.width=640;canvas.height=440;canvas.style.cssText='display:block;width:100%;max-width:500px;margin:12px auto;touch-action:pan-y;border-radius:18px';canvas.setAttribute('aria-label','نموذج هندسي ثلاثي الأبعاد تقريبي للملابس');const ctx=canvas.getContext('2d');if(!ctx)return;const wrap=document.createElement('section');wrap.hidden=true;const label=document.createElement('p');label.textContent='نموذج هندسي تجريبي — ليس مسحاً ثلاثي الأبعاد للمنتج الحقيقي';const slider=document.createElement('input');slider.type='range';slider.min='0';slider.max='360';slider.value='25';slider.setAttribute('aria-label','زاوية دوران القطعة');const toggle=document.createElement('button');toggle.type='button';toggle.textContent='عرض النموذج ثلاثي الأبعاد';toggle.setAttribute('aria-expanded','false');hero.append(toggle,wrap);wrap.append(canvas,slider,label);let angle=25;const vertices=[],faces=[];function box(cx,cy,cz,w,h,d,tilt=0){const i=vertices.length;for(const [x,y,z] of [[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]]){const a=x*w/2,b=y*h/2;vertices.push([cx+a*Math.cos(tilt)-b*Math.sin(tilt),cy+a*Math.sin(tilt)+b*Math.cos(tilt),cz+z*d/2]);}for(const [f,c] of [[[0,1,2,3],48],[[4,7,6,5],90],[[0,4,5,1],110],[[3,2,6,7],40],[[0,3,7,4],65],[[1,5,6,2],75]])faces.push({ids:f.map(n=>n+i),c});}box(0,15,0,130,180,52);box(-91,30,0,48,160,43,.32);box(91,30,0,48,160,43,-.32);box(0,-105,0,82,65,58);function draw(){ctx.clearRect(0,0,640,440);const a=angle*Math.PI/180;const p=vertices.map(([x,y,z])=>{const X=x*Math.cos(a)+z*Math.sin(a),Z=z*Math.cos(a)-x*Math.sin(a),Y=y*.97-Z*.18;const k=650/(650-Z);return [320+X*k*1.45,220+Y*k*1.45,Z]});const sorted=faces.map(f=>({...f,z:f.ids.reduce((s,i)=>s+p[i][2],0)/4})).sort((a,b)=>a.z-b.z);for(const f of sorted){ctx.beginPath();f.ids.forEach((i,j)=>j?ctx.lineTo(p[i][0],p[i][1]):ctx.moveTo(p[i][0],p[i][1]));ctx.closePath();ctx.fillStyle='rgb('+f.c+','+(f.c+12)+','+(f.c+26)+')';ctx.fill();ctx.strokeStyle='#9db2c744';ctx.stroke();}}slider.oninput=()=>{angle=Number(slider.value);draw()};let last=null;canvas.addEventListener('pointerdown',e=>{last=e.clientX;canvas.setPointerCapture(e.pointerId)});canvas.addEventListener('pointermove',e=>{if(last===null)return;angle=(angle+(e.clientX-last)*1.2+360)%360;last=e.clientX;slider.value=String(angle);draw()});for(const event of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(event,()=>{last=null});toggle.onclick=()=>{wrap.hidden=!wrap.hidden;toggle.setAttribute('aria-expanded',String(!wrap.hidden));toggle.textContent=wrap.hidden?'عرض النموذج ثلاثي الأبعاد':'إخفاء النموذج ثلاثي الأبعاد';if(!wrap.hidden)draw()};})();
+(()=>{
+const canvas=$('look'), ctx=canvas.getContext('2d')
+let angle=-.35
+function draw(a,green){
+ angle=a
+ const c=ctx
+ c.setTransform(3,0,0,3,540,540)
+ const bg=c.createRadialGradient(0,-25,5,0,0,229)
+ bg.addColorStop(0,green?'#519584':'#915337')
+ bg.addColorStop(1,'#090c12')
+ c.fillStyle=bg;c.fillRect(-180,-180,360,360)
+ c.strokeStyle='#ffffff33';c.lineWidth=.6
+ for(const r of [143,150]){
+ c.beginPath();c.arc(0,0,r,0,7);c.stroke()
+ }
+ c.fillStyle='#07091188';c.beginPath();c.ellipse(0,137,89,7,0,0,7);c.fill()
+ const faces=[]
+ function tube(rows,side=1,shade=1){
+ let last
+ for(const [y,x,w,d,z=0] of rows){
+ const ring=[]
+ for(let i=0;i<=64;i++){
+ const t=i*Math.PI/32, u=x*side+w*Math.sin(t),v=z+d*Math.cos(t)
+ const depth=v*Math.cos(a)-u*Math.sin(a)
+ ring.push([u*Math.cos(a)+v*Math.sin(a),y+depth*.09,depth])
+ if(last&&i){
+ const ps=[last[i-1],last[i],ring[i],ring[i-1]]
+ const light=(32+14*Math.cos(t+a+.85)+3*Math.sin(t*12)+10*Math.pow(Math.abs(Math.sin(t+a)),12))*shade
+ faces.push([ps.reduce((s,p)=>s+p[2],0),ps,'hsl('+(green?'163,46%,':'19,78%,')+light+'%)'])
+ }
+ }
+ last=ring
+ }
+ }
+ tube([[-74,0,25,20],[-63,0,65,28],[-25,0,62,35],[73,0,66,35],[89,0,58,31]])
+ tube([[88,0,59,32],[103,0,58,31]],1,.72)
+ for(const s of [-1,1]){
+ tube([[-63,54,10,12],[-51,64,22,27],[15,83,20,21],[83,100,16,16]],s,.92)
+ tube([[82,100,16,16],[99,104,13,14]],s,.62)
+ }
+ if(green)tube([[-111,0,28,23],[-76,0,27,22],[-69,0,34,24]])
+ else{
+ tube([[-126,0,9,9,-16],[-114,0,37,28,-16],[-81,0,43,36,-17],[-61,0,34,28,-12]])
+ tube([[28,0,29,8,32],[62,0,47,10,32],[79,0,46,9,32]],1,.86)
+ for(const s of [-1,1])tube([[-66,14,2,2,30],[-6,17,1.6,2,40]],s,2)
+ }
+ faces.sort((x,y)=>x[0]-y[0])
+ for(const [,points,color] of faces){
+ c.beginPath();for(const [x,y] of points)c.lineTo(x,y)
+ c.closePath();c.fillStyle=c.strokeStyle=color;c.fill();c.stroke()
+ }
+}
+window.frame=draw
+const refresh=()=>draw(angle,$('product').selectedIndex===1)
+let start
+canvas.onpointerdown=e=>{start=e.clientX;canvas.setPointerCapture(e.pointerId)}
+canvas.onpointermove=e=>{
+ if(canvas.hasPointerCapture(e.pointerId)){angle+=(e.clientX-start)*.02;start=e.clientX;refresh()}
+}
+$('rotate').onclick=()=>{angle+=Math.PI/4;refresh()}
+$('product').addEventListener('change',refresh)
+refresh()
+})()

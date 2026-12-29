@@ -1,1 +1,53 @@
-<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ASM Cinematic Preview</title><style>*{box-sizing:border-box}body{margin:0;background:#080b14;color:#eef6ff;font:16px system-ui;min-height:100vh}header,main{max-width:900px;margin:auto;padding:24px}header{display:flex;justify-content:space-between;align-items:center}a{color:#a9eaff}h1{font-size:clamp(32px,7vw,65px);margin:12px 0}small{color:#a4b8cb}.hero{position:relative;overflow:hidden;border:1px solid #34465c;border-radius:28px;padding:32px;text-align:center;background:radial-gradient(ellipse at center,#24415c,#090d18 70%)}.orbit{position:absolute;width:250px;height:250px;border:1px solid #86cfff66;border-radius:50%;left:calc(50% - 125px);top:150px;animation:spin 12s linear infinite}.orbit:after{content:'';position:absolute;top:0;left:120px;width:9px;height:9px;background:#fff;border-radius:50%;box-shadow:0 0 25px 8px #8cf}.garment{position:relative;width:200px;height:230px;margin:20px auto;animation:float 4s ease-in-out infinite;filter:drop-shadow(0 20px 18px #0008)}@keyframes spin{to{transform:rotate(360deg)}}@keyframes float{50%{transform:translateY(-12px) rotate(3deg)}}button,input,select{font:inherit;padding:12px;border-radius:12px;border:1px solid #56708b;background:#18283a;color:white}button{cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid #9cecff}.cta{background:#a9eaff;color:#091827;font-weight:bold}.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-top:20px}.card{border:1px solid #34465c;border-radius:20px;padding:20px;background:#101827}label{display:block;margin:10px 0}input,select{width:100%}output{display:block;font-size:25px;margin:14px 0}@media(prefers-reduced-motion:reduce){*{animation:none!important}} </style><style>button{min-height:44px}button:disabled{opacity:.5;cursor:not-allowed}input:focus-visible,select:focus-visible{outline:3px solid #9cecff} @media(max-width:480px){header,main{padding:12px}.hero{padding:18px}.grid{grid-template-columns:minmax(0,1fr)}.card{padding:14px}header{gap:12px;flex-wrap:wrap}} </style><header><strong>A.S.M / 2027</strong><a href="./index.html">النظام التجاري الأصلي</a></header><main><div class="hero"><small>WHOLESALE • CINEMATIC CONCEPT</small><h1>عالم أحمد صلاح</h1><div class="orbit" aria-hidden="true"></div><svg class="garment" viewBox="0 0 240 250" aria-label="رسم توضيحي لهودي"><defs><linearGradient id="fabric"><stop stop-color="#8293a6"/><stop offset="1" stop-color="#18212e"/></linearGradient></defs><path id="cloth" fill="url(#fabric)" stroke="#a3b8ca" d="M85 45Q80 7 120 6Q160 7 155 45L174 53Q190 58 199 86L228 208L194 220L165 129L169 235Q120 244 71 235L75 129L46 220L12 208L41 86Q50 58 66 53Z"/><path d="M85 45Q120 82 155 45Q155 13 120 13Q85 13 85 45" fill="#10151d"/><path d="M100 64L98 110M140 64L142 110" stroke="#b6becb" stroke-width="2"/></svg><h2>معرض الجملة</h2><small>نموذج بصري تجريبي — ليس تصويراً فعلياً للمنتج</small></div><div class="grid"><section class="card"><h2>معاينة الحجز</h2><label>الموديل<select id="product"><option value="60000">هودي — 60,000 للدرزن</option><option value="75000">هاينك — 75,000 للدرزن</option></select></label><label>عدد الدرازن<input id="qty" type="number" min="1" max="10000" step="1" value="1"></label><output id="total" aria-live="polite"></output><button class="cta" id="preview">معاينة الطلب</button><p id="status" role="status">لا يتم إرسال أو حفظ حجز فعلي.</p></section><section class="card"><h2>رائد</h2><p>مساعد تجريبي للأسعار، دون اتصال بخدمة ذكاء اصطناعي.</p><button id="ask">عرض أسعار المعاينة</button><p id="answer" role="status"></p><a href="./index.html">الانتقال إلى المبيعات والمخزون الأصلي</a></section></div></main><script>const $=id=>document.getElementById(id);function calc(){const q=Number($('qty').value),p=Number($('product').value);return Number.isSafeInteger(q)&&q>=1&&q<=10000?q*p:null}function render(){const t=calc();$('total').textContent=t===null?'أدخل عدداً صحيحاً من 1 إلى 10000':t.toLocaleString('en-US')+' د.ع';$('preview').disabled=t===null;$('status').textContent='لا يتم إرسال أو حفظ حجز فعلي.'}['qty','product'].forEach(id=>$(id).addEventListener('input',render));$('preview').onclick=()=>{$('status').textContent=calc()===null?'كمية غير صالحة':'معاينة فقط: '+$('total').textContent};$('ask').onclick=()=>{$('answer').textContent='الهودي المحدد: 60,000 د.ع للدرزن. الهاينك المحدد: 75,000 د.ع للدرزن. الأسعار تحتاج تأكيد المخزون.'};render();</script><script src="./cinematic-media.js"></script><script src="./cinematic-3d.js"></script><script src="./cinematic-booking.js"></script><script src="./cinematic-raed.js"></script></html>
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ASM Cinematic Preview</title><style>
+*{box-sizing:border-box}
+body{margin:auto;max-width:1120px;background:#090c12;color:#fff8ee;font:16px/1.6 system-ui;padding:0 4vw 48px}
+header,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{padding:20px 0;border-bottom:1px solid #36383f}
+b{letter-spacing:5px;font-size:22px}
+a,output,strong{color:#ffb681}
+a{text-underline-offset:5px}
+main{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;margin-top:24px;align-items:start}
+.hero{text-align:center;min-width:0}
+.stage{position:relative}
+canvas,video{width:100%;display:block;touch-action:pan-y}
+[hidden]{display:none}
+.garment{animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-6px)}}
+@media(prefers-reduced-motion:reduce){.garment{animation:none}}
+h1,h2,p{margin:6px 0 12px}
+h1{font-size:clamp(30px,5vw,56px);line-height:1.2}
+small,p,label{color:#c3c6cf}
+section,details{padding:20px;background:#12161e;border:1px solid #30343e;border-radius:22px;margin-bottom:14px;min-width:0}
+button,input,select{font:inherit;color:inherit;background:#1c222d;border:1px solid #404651;border-radius:12px;min-height:46px;padding:9px 13px;max-width:100%}
+input,select{width:100%;margin:6px 0 14px;color:white}
+button,summary{cursor:pointer}
+button:disabled{opacity:.45}
+button:hover{border-color:#ffaa73}
+.cta,#reserve{background:#ffaf77;color:#231509;font-weight:bold}
+output{display:block;font-size:28px;font-weight:bold;margin-bottom:12px}
+#stock{color:#85e7c4}
+#orders div{padding:10px 0;border-top:1px solid #404651}
+summary{padding:8px}
+@media(max-width:760px){main{display:block}header{font-size:14px}.stage{max-width:390px;margin:auto}details{padding:10px}}
+</style>
+<header><b>ASM</b><span>أحمد صلاح • جملة</span><a href="./index.html">النظام التجاري ↗</a></header>
+<main><div class="hero">
+<strong dir="ltr">STUDIO / 01</strong>
+<h1 id="name">هودي رجالي</h1>
+<small>عرض ثلاثي الأبعاد تقريبي • اسحب للتدوير</small>
+<div class="stage"><canvas class="garment" id="look" width="1080" height="1080" aria-label="مجسم الملابس"></canvas>
+<img hidden width="100%" id="animated" alt="دوران الموديل"><video hidden controls playsinline loop id="film" preload="none"></video></div>
+<button id="rotate">تدوير 45°</button> <button id="play">▶ فيلم الموديل HD</button> <button id="gif">صورة متحركة</button>
+<details style="margin-top:16px"><summary>الحركة ووسائطك المحلية</summary><div id="media"></div></details>
+</div><div>
+<section><div class="row"><h2>حجز الجملة</h2><strong id="stock"></strong></div>
+<small>أسعار وأرصدة تجريبية على هذا الجهاز فقط</small>
+<label>الموديل<select id="product"><option value="60000">هودي — 60,000 للدرزن</option><option value="75000">هاينك — 75,000 للدرزن</option></select></label><label>عدد الدرازن<input id="qty" type="number" min="1" max="10000" step="1" value="1"></label><output id="total" aria-live="polite"></output>
+<div class="row"><button id="reserve">حجز تجريبي</button><button id="preview">معاينة الطلب</button></div>
+<p id="status" role="status"></p>
+<div id="orders"></div></section>
+<section><h2>رائد ✦</h2><p>مساعد محلي لحساب الأسعار والتوفر</p>
+<form id="chat"><input aria-label="سؤالك لرائد" required id="query" placeholder="شكد سعر ٣ درازن هودي؟">
+<button class="cta">اسأل رائد</button> <button type="button" id="ask">قائمة الأسعار</button></form>
+<p id="answer" role="status"></p></section></div></main>
+<script>const $=id=>document.getElementById(id);function calc(){const q=Number($('qty').value),p=Number($('product').value);return [60000,75000].includes(p)&&Number.isSafeInteger(q)&&q>=1&&q<=10000?q*p:null}function render(){const t=calc();$('total').textContent=t===null?'أدخل عدداً صحيحاً من 1 إلى 10000':t.toLocaleString('en-US')+' د.ع';$('preview').disabled=t===null;$('status').textContent='لا يُرسل الطلب للمتجر.'}['qty','product'].forEach(id=>$(id).addEventListener('input',render));$('preview').onclick=()=>{$('status').textContent=calc()===null?'كمية غير صالحة':'معاينة فقط: '+$('total').textContent};$('ask').onclick=()=>{$('answer').textContent='الهودي المحدد: 60,000 د.ع للدرزن. الهاينك المحدد: 75,000 د.ع للدرزن. الأسعار تحتاج تأكيد المخزون.'};render();</script><script src="./cinematic-media.js"></script><script src="./cinematic-3d.js"></script><script src="./cinematic-booking.js"></script><script src="./cinematic-raed.js"></script></html>
