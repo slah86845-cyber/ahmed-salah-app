@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "mode": "preview",
+  "currency": "IQD",
+  "wholesaleOnly": true,
+  "products": [
+    {
+      "id": "hoodie-60",
+      "name": "هودي رجالي",
+      "unit": "dozen",
+      "price": 60000,
+      "stock": null,
+      "media": [],
+      "model": null
+    },
+    {
+      "id": "highneck-green",
+      "name": "هاينك الكارت الأخضر",
+      "unit": "dozen",
+      "price": 75000,
+      "stock": null,
+      "media": [],
+      "model": null
+    }
+  ]
+}
